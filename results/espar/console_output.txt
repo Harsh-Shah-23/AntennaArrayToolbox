@@ -1,0 +1,46 @@
+=== ESPAR application ===========================================================
+f0 = 2.400 GHz (lambda = 124.9 mm), 6 parasitic dipoles on r = 0.250 lambda, L = 0.480 lambda, a = 0.0040 lambda
+Impedance matrix: mom (3.7 s). Z_11 = 60.7 +19.2j ohm, |Z_12| = 43.6 ohm, |Z_23| = 48.6 ohm
+Parasitic elements shorted (X = 0): D = 3.81 dBi, eta = 0.966, Zin = 5.9 +69.5j ohm
+--- Beam steering by reactance optimisation (continuous, X in [-200, 200] ohm, PSO) ---
+  target      beam     HPBW   D[dBi]  RG[dBi]     F/B    PSLL |Gamma|         Zin [ohm] method
+     0.0      0.00     88.7     8.92     7.36    10.3   -10.3    0.55     43.8   +60.6j    PSO
+    30.0     30.00     73.7     9.51     7.44    12.1   -12.1    0.61     31.8   +59.2j    PSO
+    60.0     60.00     88.7     8.92     7.36    10.3   -10.3    0.55     43.8   +60.6j rotated
+   120.0    120.00     88.7     8.92     7.36    10.3   -10.3    0.55     43.8   +60.6j rotated
+   180.0    180.00     88.7     8.92     7.36    10.3   -10.3    0.55     43.8   +60.6j rotated
+   240.0   -120.00     88.7     8.92     7.36    10.3   -10.3    0.55     43.8   +60.6j rotated
+   300.0    -60.00     88.7     8.92     7.36    10.3   -10.3    0.55     43.8   +60.6j rotated
+(ring is symmetric: solutions at multiples of 60 deg are the loads of the first solution relabelled)
+--- Discrete loading: 8 states in [-200, 200] ohm (GA) ---
+  target    0.0 deg: beam    0.0 deg, realised gain 7.33 dBi (continuous: 7.36 dBi), X = [-143 200 200 -29 200 200] ohm
+  target   30.0 deg: beam   30.0 deg, realised gain 7.37 dBi (continuous: 7.44 dBi), X = [-86 -86 -200 29 29 -200] ohm
+--- PSO / GA optimisation, beam at 0 deg ---
+Objective "sidelobe":
+  PSO J =   -8.73  beam   -0.0 deg, HPBW  70.3, D  8.09 dBi, PSLL   -6.6 dB, F/B   6.7 dB, X = [-200 200 7 -78 7 200]
+  GA  J =  -12.84  beam   -0.0 deg, HPBW  59.5, D 10.22 dBi, PSLL  -10.6 dB, F/B  10.6 dB, X = [-60 -91 98 4 103 -92]
+Objective "null":
+  PSO J =   -7.57  beam    0.0 deg, HPBW  66.8, D 10.09 dBi, PSLL  -10.4 dB, F/B  10.4 dB, X = [-75 -120 200 -1 200 -120], nulls [-20 -20] dB
+  GA  J =   -7.57  beam    0.0 deg, HPBW  66.2, D 10.10 dBi, PSLL  -10.1 dB, F/B  10.1 dB, X = [-74 -117 200 -3 200 -117], nulls [-20 -20] dB
+Objective "unwanted":
+  PSO J =  -11.82  beam    0.0 deg, HPBW  71.5, D 10.12 dBi, PSLL  -15.5 dB, F/B  15.5 dB, X = [-80 -125 70 22 70 -125]
+  GA  J =  -11.82  beam   -0.0 deg, HPBW  71.7, D 10.11 dBi, PSLL  -15.4 dB, F/B  15.4 dB, X = [-80 -127 71 22 72 -127]
+Best-steering design (0 deg): Zin = 43.8 +60.6j ohm, |Gamma| = 0.55, eta_rad = 0.995, gain = 8.90 dBi, realised gain = 7.36 dBi
+--- Comparison with a 7-element conventional linear array (d = 0.5 lambda, ideal half-wave dipoles) ---
+                               HPBW     PSLL       F/B  D [dBi]
+ESPAR (optimised)              88.7    -10.3      10.3     8.92
+ULA, uniform                   14.7    -12.7    mirror    11.77
+ULA, Dolph-Chebyshev 30 dB     18.9    -30.0    mirror    11.11
+  RF channels / phase shifters   ESPAR: 1 / 0 (6 tunable reactances)   ULA: 7 / 6
+  Control variables              ESPAR: 6 reactances                   ULA: 7 amplitudes + 7 phases
+  Aperture (largest dimension)   ESPAR: 0.50 wavelengths               ULA: 3.00 wavelengths
+  Steering coverage (azimuth)    ESPAR: 360 deg, single beam           ULA: +-90 deg, mirrored beam
+  Excitation of elements         ESPAR: induced (mutual coupling)      ULA: independent
+--- Same elements, same footprint: ESPAR vs a 7-channel phased array of the identical dipoles (beam at 0 deg) ---
+                                 RF   D [dBi]     HPBW     PSLL   control variables
+ESPAR (1 RF channel)              1      8.92     88.7    -10.3   6 reactances
+Phased array, ideal currents      7      8.02     87.3    -12.0   7 amplitudes + 6 phases
+Phased array, voltage drive       7      8.58     70.3    -10.0   7 amplitudes + 6 phases
+Max. directivity (bound)          7     11.89     45.8    -10.9   all 7 complex currents
+Directivity of the ESPAR is 2.98 dB below the 7-port bound; see compare_espar_equal_count for the assumptions.
+Total time 21.9 s. Results written to "/home/claude/AntennaArrayMOO/results/espar".

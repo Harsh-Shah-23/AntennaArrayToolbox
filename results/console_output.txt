@@ -1,0 +1,53 @@
+=== ULA synthesis / optimisation ===========================================
+N = 16, d = 0.500 lambda, f0 = 3 GHz  ->  lambda = 99.93 mm, d = 49.97 mm, aperture N*d = 799.4 mm
+Element type: isotropic | steering: 0.0 deg from broadside | random seed: 1
+--- 1. Conventional synthesis (steered to 0.0 deg) ---
+Design                     Peak[deg]  PSLL[dB] HPBW[deg] FNBW[deg]    D[dBi]   Grating
+------------------------------------------------------------------------------------------------
+Uniform                         0.00    -13.15      6.36     14.36     12.04        no
+Binomial                        0.00      none     15.67    180.00      8.40        no
+Dolph-Chebyshev (30dB)          0.00    -30.00      7.98     21.42     11.39        no
+Taylor (30dB, nbar=6)           0.00    -29.87      8.02     21.51     11.38        no
+--- 2. Beam steering (chebyshev taper) ---
+ req[deg]  peak[deg]  HPBW[deg]   beta[deg]   HPBW*cos(t0)    D[dBi]
+     0.00       0.00       7.98       -0.00           7.98     11.39
+    20.00      20.00       8.50      -61.56           7.98     11.39
+    40.00      40.00      10.45     -115.70           8.01     11.39
+    60.00      60.00      16.53     -155.88           8.27     11.39
+Beam squint (phase-shifter steering to 60.0 deg at f0; predicted sin(theta_pk) = sin(theta0)/(f/f0)):
+  f/f0 = 0.90 : peak 74.21 deg (predicted 74.21 deg)
+  f/f0 = 1.00 : peak 60.00 deg (predicted 60.00 deg)
+  f/f0 = 1.10 : peak 51.93 deg (predicted 51.93 deg)
+--- Multiple beams at [-25  25] deg (chebyshev taper, superposition normalised to the power of one beam) ---
+beam [deg] peak [deg] level [dB] HPBW [deg]
+     -25.0     -24.75       0.00       8.51
+      25.0      24.75       0.00       8.51
+deepest valley between neighbouring beams (relative to the lower peak): -72.7 dB
+PSLL outside the beams -24.39 dB (single beam: -30.00 dB); directivity 8.53 dBi (single beam: 11.39 dBi)
+--- 3. Null steering at [-40  30] deg (base: chebyshev taper steered to 0.0 deg) ---
+Design                     Peak[deg]  PSLL[dB] HPBW[deg] FNBW[deg]    D[dBi]   Grating Null depths [dB]
+----------------------------------------------------------------------------------------------------------------
+Without nulls                   0.00    -30.00      7.98     21.42     11.39        no  [-34.4 -44.2]
+With nulls                     -0.01    -28.16      7.99     21.40     11.39        no  [-240 -240]
+Directivity cost of the nulls: 0.004 dB; constraint matrix condition number 1.06e+00
+--- 4. PSO / GA sidelobe optimisation ---
+Scenario A: PSLL only (symmetric amplitudes, random start)
+  PSO: J = -30.842 dB (18060 evaluations, 4.6 s) | GA: J = -30.730 dB (23480 evaluations, 8.2 s)
+  Constraints: HPBW <= 8.50 deg, sidelobe region outside +/-10.0 deg of 0.0 deg, pointing tol. 1.0 deg
+Design                     Peak[deg]  PSLL[dB] HPBW[deg] FNBW[deg]    D[dBi]   Grating
+------------------------------------------------------------------------------------------------
+Uniform                         0.00    -13.15      6.36     14.36     12.04        no
+Chebyshev ref.                  0.00    -30.00      7.98     21.42     11.39        no
+PSO                             0.00    -30.84      8.08     21.88     11.34        no
+GA                              0.00    -30.72      8.09     21.88     11.34        no
+Scenario B: PSLL + nulls + phases (user configuration)
+  warm start: injecting the (null-steered) Dolph-Chebyshev reference into the initial swarm/population
+  PSO: J = -29.915 dB (18060 evaluations, 4.5 s) | GA: J = -29.484 dB (23480 evaluations, 7.9 s)
+  Constraints: HPBW <= 8.50 deg, sidelobe region outside +/-10.0 deg of 0.0 deg, pointing tol. 1.0 deg, nulls <= -60 dB
+Design                     Peak[deg]  PSLL[dB] HPBW[deg] FNBW[deg]    D[dBi]   Grating Null depths [dB]
+----------------------------------------------------------------------------------------------------------------
+Uniform                         0.00    -13.15      6.36     14.36     12.04        no  [-29.9 -240]
+Chebyshev ref. + nulls         -0.01    -28.16      7.99     21.40     11.39        no  [-240 -240]
+PSO                            -0.03    -29.91      8.03     21.55     11.37        no  [-62.4 -60.9]
+GA                             -0.01    -29.48      8.04     21.54     11.36        no  [-61.5 -83.2]
+Results and figures written to "/home/claude/AntennaArrayMOO/results".

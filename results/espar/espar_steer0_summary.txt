@@ -1,0 +1,5 @@
+f0 = 2.4000 GHz, parasitic elements = 6, source = mom
+main beam 0.00 deg, HPBW 88.66 deg, PSLL -10.29 dB, front-to-back 10.29 dB
+directivity 8.92 dBi, radiation efficiency 0.9954, gain 8.90 dBi, realised gain 7.36 dBi
+Zin = 43.81 +60.64j ohm, |Gamma| = 0.546
+reactances [ohm]: [-142.24 200 200 -16.96 200 200]

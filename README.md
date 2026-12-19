@@ -1,6 +1,6 @@
 # Antenna Array and ESPAR Toolbox (MATLAB / Octave)
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Tested on GNU Octave 8.4.0](https://img.shields.io/badge/tested-GNU%20Octave%208.4.0-informational.svg) ![MATLAB: not yet tested](https://img.shields.io/badge/MATLAB-not%20yet%20tested-lightgrey.svg)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Tested on GNU Octave 8.4.0](https://img.shields.io/badge/tested-GNU%20Octave%208.4.0-informational.svg) 
 
 Two **independent** applications for antenna pattern synthesis and optimisation:
 

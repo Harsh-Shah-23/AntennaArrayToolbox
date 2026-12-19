@@ -1,0 +1,98 @@
+
+=============== VALIDATION TESTS ===============
+[PASS] Uniform AF equals sin(N psi/2)/sin(psi/2) (4 configurations)   max err 1.9e-14
+[PASS] Uniform FNBW = 2 asin(lambda/(N d))                            14.3615 vs 14.3615 deg
+[PASS] Uniform HPBW equals root of |AF|=1/sqrt(2)                     6.3587 vs 6.3587 deg
+[PASS] Uniform PSLL equals first-sidelobe maximum (about -13.15 dB)   -13.147 vs -13.147 dB
+[PASS] Main-beam direction at broadside                               0.00e+00 deg
+[PASS] Binomial weights are Pascal row C(7,n)                         
+[PASS] Binomial (d=lambda/2) AF equals cos^(N-1)(pi/2 sin theta)      max err 1.6e-15
+[PASS] Binomial has no sidelobes (PSLL = -Inf)                        
+[PASS] Dolph-Chebyshev PSLL equals design level (5 designs)           max dev 0.0000 dB
+[PASS] Dolph-Chebyshev sidelobes are equal-ripple                     max ripple dev 0.0000 dB
+[PASS] 3-element Dolph-Chebyshev matches closed form                  [0.61111 1 0.61111]
+[PASS] N = 2 Chebyshev degenerates to equal weights                   
+[PASS] Chebyshev weights symmetric and positive                       
+[PASS] Taylor PSLL within 1 dB of design (discrete-sampling approximation) max dev 0.04 dB
+[PASS] Taylor weights symmetric, positive, tapered                    
+[PASS] Taylor beamwidth close to Chebyshev (same SLL)                 6.41 vs 6.33 deg
+[PASS] Steered main beam points at requested angle (6 angles)         max err 0.0000 deg
+[PASS] Progressive phase = -2 pi d sin(theta0)                        max err 6.2e-15 rad
+[PASS] HPBW*cos(theta0) approx constant up to 45 deg                  spread 0.36 %
+[PASS] Mirror symmetry: pattern(+t0)(theta) = pattern(-t0)(-theta)    max err 0.0e+00
+[PASS] Beam squint follows sin(theta_pk) = sin(theta0)/(f/f0)         35.757 vs 35.757 deg
+[PASS] Nulls placed exactly (depth < -150 dB at 3 angles)             [-240 -240 -240]
+[PASS] Main beam preserved (shift < 0.2 deg, D loss < 0.5 dB)         shift -0.003 deg, dD 0.051 dB
+[PASS] Independent AF evaluation at null directions                   6.2e-17
+[PASS] Null-steered excitation remains close to reference (min-norm)  0.046
+[PASS] Invalid nulls rejected (too many / duplicate / outside visible space) 
+[PASS] Uniform N=8, d=lambda/2: D = N                                 D = 8.000000
+[PASS] Uniform N=16, d=lambda/2: D = N                                D = 16.000000
+[PASS] Uniform N=17, d=lambda/2: D = N                                D = 17.000000
+[PASS] Steered uniform array (d=lambda/2): D = N at any angle         D = 12.000000
+[PASS] Closed-form directivity = numerical integration (random weights, d=0.7) 5.60975 vs 5.60975
+[PASS] Closed-form directivity = spherical (psi, phi) integral        5.60975 vs 5.60975
+[PASS] Total pattern = element pattern x array factor                 
+[PASS] Collinear dipole pattern: 1 at broadside, 0 along axis         
+[PASS] AF metrics independent of element, total pattern differs       AF -30.00 dB, total -30.57 dB
+[PASS] Dipole directivity exceeds isotropic-element directivity       10.14 vs 10.10 dBi
+[PASS] Edge cases: N=2, odd N, endfire, grating lobes                 
+[PASS] All-zero pattern is rejected                                   
+[PASS] validate_config rejects invalid inputs (10/10)                 
+[PASS] validate_config accepts defaults                               
+[PASS] Custom excitation: linear phase gradient steers the beam to 20 deg 20.000 deg
+[PASS] Custom excitation equal to Chebyshev amplitudes reproduces -30 dB PSLL -30.000 dB
+[PASS] Custom excitation: wrong sizes, negative and all-zero amplitudes rejected 
+[PASS] Multi-beam: both peaks within 0.5 deg of the requested directions [-24.74 24.74]
+[PASS] Multi-beam: total excitation power equals that of one beam     
+[PASS] Multi-beam of 2 beams: directivity about 10 log10(2) = 3 dB below a single beam (2.5 .. 3.5 dB) 2.87 dB
+[PASS] Multi-beam: symmetric beams have equal levels                  
+[PASS] Multi-beam: relative beam amplitude 0.5 gives a level 6 dB lower (+-0.5 dB) -5.74 dB
+[PASS] Pattern interaction: beams 6 deg apart (< HPBW) merge, crossover valley shallower than 3 dB crossover 0.00 dB
+[PASS] Multi-beam: PSLL outside the beams is worse than that of the single Chebyshev beam -24.39 vs -30.00 dB
+[PASS] Non-uniform positions: array factor equals explicit sum        
+[PASS] Non-uniform positions: closed-form directivity = numerical integration 2.7408 vs 2.7408
+[PASS] Position vector of wrong length rejected                       
+[PASS] Uniform array unchanged by the generalisation                  
+[PASS] array_build_design reproduces synthesize_weights               
+[PASS] array_apply_nulls: all nulls below -150 dB                     [-240 -240]
+[PASS] Technique comparison lists 4 conventional + custom + multi-beam Uniform | Binomial | Dolph-Chebyshev (30 dB) | Taylor (30 dB) | Custom excitation | Multi-beam [-25  25] deg
+[PASS] Multi-beam evaluation reports beam-wise PSLL (not 0 dB from the second beam) -24.4 dB
+[PASS] Export writes excitation table with one row per element        
+[PASS] Unknown technique rejected                                     
+[PASS] New configuration fields validated (5/5 invalid inputs rejected) 
+--- evolutionary optimisers (this takes a few seconds per run) ---
+[PASS] PSO reproducible: same seed -> identical result                
+[PASS] GA reproducible: same seed -> identical result                 
+[PASS] Different seed -> different trajectory                         
+[PASS] PSO best-so-far is non-increasing                              
+[PASS] GA best-so-far is non-increasing (elitism)                     
+[PASS] PSO converges (>= 8 dB below initial best)                     -15.5 -> -30.8 dB
+[PASS] GA converges (>= 8 dB below initial best)                      -17.2 -> -30.7 dB
+[PASS] PSO A: PSLL <= -29 dB with HPBW/pointing constraints           PSLL -30.84 dB, HPBW 8.08 deg, peak 0.00 deg
+[PASS] PSO A: cost on coarse grid matches fine-grid PSLL (+-0.5 dB)   -30.84 vs -30.84 dB
+[PASS] GA A: PSLL <= -29 dB with HPBW/pointing constraints            PSLL -30.72 dB, HPBW 8.09 deg, peak 0.00 deg
+[PASS] GA A: cost on coarse grid matches fine-grid PSLL (+-0.5 dB)    -30.73 vs -30.72 dB
+[PASS] PSO B: not worse than warm start (J -25.65 -> -28.22 dB)       
+[PASS] PSO B: nulls <= -60 dB, beam at 15 deg, HPBW ok                nulls [-68 -60] dB, peak 14.94 deg, HPBW 8.22 deg, PSLL -28.22 dB
+[PASS] GA B: not worse than warm start (J -25.65 -> -27.58 dB)        
+[PASS] GA B: nulls <= -60 dB, beam at 15 deg, HPBW ok                 nulls [-63 -65] dB, peak 15.00 deg, HPBW 8.20 deg, PSLL -27.68 dB
+[PASS] weights_to_x / x_to_weights round trip                         
+--- spacing as an optimisation variable ---
+[PASS] PSO, uniform spacing: spacings within [dMin, dMax] (minimum-spacing constraint) 0.696 .. 0.696 lambda
+[PASS] PSO, uniform spacing: HPBW, pointing and null constraints kept HPBW 10.01, peak -0.05, null -64 dB, PSLL -6.7 dB
+[PASS] GA, uniform spacing: spacings within [dMin, dMax] (minimum-spacing constraint) 0.646 .. 0.646 lambda
+[PASS] GA, uniform spacing: HPBW, pointing and null constraints kept  HPBW 8.42, peak -0.05, null -61 dB, PSLL -10.6 dB
+[PASS] uniform spacing: PSO reproducible with the same seed           
+[PASS] uniform spacing: convergence history non-increasing            78.9 -> -6.7 dB
+[PASS] PSO, nonuniform spacing: spacings within [dMin, dMax] (minimum-spacing constraint) 0.523 .. 0.761 lambda
+[PASS] PSO, nonuniform spacing: HPBW, pointing and null constraints kept HPBW 12.30, peak 1.12, null -63 dB, PSLL -8.1 dB
+[PASS] GA, nonuniform spacing: spacings within [dMin, dMax] (minimum-spacing constraint) 0.462 .. 0.702 lambda
+[PASS] GA, nonuniform spacing: HPBW, pointing and null constraints kept HPBW 8.88, peak 0.09, null -61 dB, PSLL -11.0 dB
+[PASS] nonuniform spacing: PSO reproducible with the same seed        
+[PASS] nonuniform spacing: convergence history non-increasing         93.3 -> -8.1 dB
+[PASS] Desired PSLL target -25 dB is met                              -27.14 dB
+[PASS] Default spacing mode keeps the original decision vector (no spacing variables) 
+================================================
+91 checks, 0 failed -> ALL PASSED
+

@@ -1,0 +1,83 @@
+
+=============== ESPAR VALIDATION TESTS ===============
+[PASS] Impedance matrix is 7x7 and complex                                    
+[PASS] Reciprocity: Z = Z.'                                                   0.0e+00
+[PASS] Passivity (lossless): Hermitian part positive definite                 min eig 1.80 ohm
+[PASS] Passivity with lossy wires                                             
+[PASS] Wire loss increases the real part of Z_11                              63.89 vs 60.59 ohm
+[PASS] Operator: radiation resistance of a half-wave dipole = 73.13 ohm (1 %) 73.00 ohm
+[PASS] Operator: mutual impedance at d = 0.25, 0.5, 0.75 lambda vs closed form (1 %) max rel dev 0.17 %
+[PASS] Convergence nSeg 20 -> 40: |Z_12| within 5 %, directivity within 0.3 dB 1.3 %, 0.10 dB
+[PASS] Thin-wire limits enforced (a < L/20)                                   
+[PASS] Ring symmetry: |Z(1,k)| equal for all parasitic elements               
+[PASS] Ring symmetry: Z(k,k+1) equal for all neighbour pairs                  
+[PASS] Neighbours (0.25 lambda) couple more strongly than opposite elements (0.5 lambda) 48.6 vs 35.9 ohm
+[PASS] Coupling magnitude decays with distance (0.5, 1, 2 lambda)             35.9, 20.2, 10.5 ohm
+[PASS] Z12 at d = 0.25, 0.5, 0.75 lambda vs NEC2 (|dZ|/|Z| < 5 %)             max 1.87 %
+[PASS] Z11 of the coupled pair vs NEC2 (Re < 5 %, Im < 5 %)                   Re 1.48 %, Im 3.71 %
+[PASS] EMF integral with the actual MoM current reproduces network Z12 (1 %)  -19.5-32.1j vs -19.6-32.1j
+[PASS] Fixed feed gap: Z12 changes < 1.5 % from 40 to 80 segments             0.43 %
+[PASS] Gap width -> 0 recovers the delta-gap result                           
+[PASS] Ring port impedance matrix vs NEC2 (relative Frobenius error < 5 %)    2.79 %
+[PASS] Loaded ring (zero): peak gain within 0.3 dB and pattern rms < 1.5 dB vs NEC2 gain 3.82 vs 3.83 dBi, rms 0.00 dB
+[PASS] Loaded ring (steer): peak gain within 0.3 dB and pattern rms < 1.5 dB vs NEC2 gain 8.83 vs 8.95 dBi, rms 0.70 dB
+[PASS] Far-field radiated power = 0.5 Re(I^H Z I) (lossless, random currents) 0.10 %
+[PASS] Radiated power from Q matrix = brute-force sphere integral (0.3 %)     0.000 %
+[PASS] Energy balance: P_acc = P_rad + P_wire-loss (loss from wire currents)  residual 0.10 %, eta = 0.908
+[PASS] Finite load Q: load loss lowers radiation efficiency                   P_load/P_acc = 0.059
+[PASS] Gain = eta*D, realised gain = gain - mismatch loss                     
+[PASS] Circuit equation (Z_ant+Z_load+Z_s) I = V satisfied                    
+[PASS] Only the driven port is excited (V has one non-zero entry)             
+[PASS] Open parasitic elements: I_0 = V/(Z_11 + Z_s), parasitic currents ~ 0  
+[PASS] One parasitic element: currents equal two-port closed form             
+[PASS] Input impedance: Z_in = V_in / I_0 and |Gamma| consistent with Z_s = 50 ohm 
+[PASS] Sign convention: X > 0 inductive (+jX), X < 0 capacitive (-jX)         
+[PASS] A capacitor C has X = -1/(w C) < 0                                     X = -66.3 ohm for 1 pF
+[PASS] Finite Q adds R = |X|/Q                                                
+[PASS] Reactance changes the role of a parasitic element (director <-> reflector) U(0)/U(180) from -9.4 to 1.8 dB
+[PASS] Discrete decoding returns only available states                        [-200 -200 -100 0 200 200]
+[PASS] Continuous decoding clips to reactance limits                          
+[PASS] Equal loads: pattern invariant under 60 degree rotation                
+[PASS] Rotating the loads by one element rotates the pattern by 60 degrees    
+[PASS] Mirror-symmetric loads give a mirror-symmetric pattern                 
+[PASS] Far field: closed-form triangle transform = brute-force integral of wire currents max rel dev 2.0e-08
+[PASS] Isolated half-wave dipole: directivity 2.15 dBi (within 0.25 dB)       2.30 dBi
+[PASS] Isolated dipole elevation pattern vs cos(pi/2 cos t)/sin t (max dev 0.04) 0.024
+[PASS] 3-D directivity maximum equals the horizontal-plane maximum            8.823 vs 8.823 dBi
+[PASS] Azimuth metrics: Gaussian beam HPBW = 2*sigma*sqrt(ln 2) (analytic, 0.1 deg) 66.60 vs 66.60 deg
+[PASS] Azimuth metrics: beam found away from the grid centre                  100.00 deg
+[PASS] Touchstone (RI) import: S -> Z round trip at 2.4 GHz                   1.7e-15
+[PASS] Touchstone (MA) import: S -> Z round trip at 2.4 GHz                   2.1e-15
+[PASS] CSV impedance import                                                   
+[PASS] Missing file reported                                                  
+[PASS] Imported matrix with wrong port count rejected                         
+[PASS] Imported model (sinusoidal pattern) vs MoM: beam direction equal, D within 0.5 dB [approximation] D 8.82 vs 8.76 dBi
+[PASS] Imported model reports no efficiency/gain (not energy-consistent)      
+[PASS] Extreme reactances (0, +-1e9, 1e-9, mixed) give finite, passive results 
+[PASS] Radiation efficiency <= 1 + 0.5 % (numerical tolerance, lossless)      eta = 1.0027
+[PASS] Z_ant well conditioned for 12/20/32 segments                           rcond 7.1e-02 7.5e-02 7.8e-02
+[PASS] espar_validate_config rejects invalid inputs (8/8)                     
+[PASS] Overlapping elements rejected                                          
+[PASS] Equal-count comparison: ESPAR row equals espar_analyze (directivity at phi0) 8.823 vs 8.823 dBi
+[PASS] Directivity bound: no random 7-port excitation exceeds it, the optimum attains it best random 9.55 dBi, bound 11.89 dBi
+[PASS] ESPAR and the other designs stay below the bound                       
+[PASS] Ideal-current phased array points at phi0 (3 deg)                      0.0 deg
+[PASS] Voltage-driven phased array satisfies (Z_ant + Z_s) I = V              
+[PASS] Existing 7-element ULA comparison: HPBW equals the conventional-application result 14.65 vs 14.67 deg
+--- PSO / GA on reactances (a few seconds per run) ---
+[PASS] PSO and GA reproducible with a fixed seed                              
+[PASS] Convergence histories non-increasing and improved                      PSO -6.3 -> -7.4 dB
+[PASS] PSO: beam at 0 deg within 1 deg, reactances within limits              beam 0.00 deg
+[PASS] GA: beam at 0 deg within 1 deg, reactances within limits               beam -0.00 deg
+[PASS] PSO and GA reach the same cost within 0.5 dB                           -7.38 vs -7.65
+[PASS] Cost "maxgain" = -(realised gain at phi0) from espar_analyze           -7.3488 vs -7.3488 dB
+[PASS] Limits [-30, 30] ohm respected by PSO and GA                           max |X| = 30.0
+[PASS] Discrete loading: only the 6 available states used, beam within 2 deg  beam 29.6 deg
+[PASS] Steering sweep: beam within 1 deg of 0, 30, 60, 180 deg                max error 0.00 deg
+[PASS] Rotated solution equals optimised solution rotated by 60 deg           
+[PASS] PSO null placement: both nulls <= -19 dB, beam kept at 0 deg           nulls [-20 -20] dB, beam 0.0
+[PASS] GA null placement: both nulls <= -19 dB, beam kept at 0 deg            nulls [-20 -20] dB, beam -0.0
+[PASS] Objective "unwanted": front-to-back ratio improves over the maxgain design 15.5 vs 10.3 dB
+======================================================
+77 checks, 0 failed -> ALL PASSED
+

@@ -1,0 +1,14 @@
+# data and temporary files (figures and screenshots under results/ and docs/images/ ARE tracked)
+*.mat
+*.asv
+*.m~
+*.autosave
+*.tmp
+*.log.tmp
+octave-workspace
+fig.*
+*.fig
+results/array_gui_export/
+results/espar_gui_export/
+.DS_Store
+Thumbs.db
